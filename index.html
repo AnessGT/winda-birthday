@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Winda Zahra Mawadah!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lobster&family=Silkscreen:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Kanvas efek konfeti -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Audio utama dari folder assets/music.mp3 -->
+  <audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
+
+  <!-- Layar pembuka (memungkinkan autoplay musik di HP & desktop) -->
+  <div id="openingOverlay" class="opening-overlay" role="dialog" aria-modal="true" aria-labelledby="openingTitle">
+    <div class="opening-card">
+      <div class="tape tape-top-left" aria-hidden="true"></div>
+      <div class="tape tape-top-right" aria-hidden="true"></div>
+      <span class="pixel-badge">SPECIAL EDITION</span>
+      <h1 id="openingTitle" class="opening-script">Happy Birthday</h1>
+      <p class="opening-name">Winda Zahra Mawadah</p>
+      <p class="opening-sub">Ada satu dinding kenangan kecil, kue lilin, dan lagu buat kamu hari ini.</p>
+      <button id="openGiftBtn" class="btn-primary" type="button">
+        <span aria-hidden="true">🎁</span> Buka Kado &amp; Putar Musik
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast untuk pesan stiker / status -->
+  <div id="stickerToast" class="sticker-toast" role="status" aria-live="polite"></div>
+
+  <!-- Header ringkas -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="pixel-mini">WINDA.ZINE // B-DAY</span>
+      <nav class="header-nav" aria-label="Navigasi halaman">
+        <a href="#poster">Poster</a>
+        <a href="#surat">Surat</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#lilin">Lilin</a>
+        <a href="#harapan">Harapan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- SECTION 1: HERO POSTER 9:16 -->
+    <section id="poster" class="hero-section">
+      <div class="hero-heading">
+        <div class="title-stack">
+          <span class="title-happy">Happy</span>
+          <span class="title-birthday">BIRTHDAY</span>
+        </div>
+        <div class="name-ribbon">✦ WINDA ZAHRA MAWADAH ✦</div>
+        <p class="hero-caption">Klik stiker di sekitar poster untuk kejutan kecil.</p>
+      </div>
+
+      <div class="poster-stage">
+        <!-- Stiker interaktif di sekitar poster -->
+        <button class="sticker sticker-disco" type="button" data-msg="Semoga harimu selalu meriah dan penuh tawa seperti pesta kecil! 🪩" aria-label="Stiker bola disko">🪩</button>
+        <button class="sticker sticker-cupcake" type="button" data-msg="Satu cupcake manis buat birthday girl paling keren hari ini! 🧁" aria-label="Stiker cupcake">🧁</button>
+        <button class="sticker sticker-ribbon" type="button" data-msg="Tetap jadi versi terbaik dirimu, manis dan selalu bersinar! 🎀" aria-label="Stiker pita">🎀</button>
+        <button class="sticker sticker-bear" type="button" data-msg="Peluk hangat virtual dari teman-teman terdekatmu! 🧸" aria-label="Stiker beruang">🧸</button>
+        <button class="sticker sticker-flower" type="button" data-msg="Semoga langkahmu di usia baru selalu bermekaran indah! 🌺" aria-label="Stiker bunga">🌺</button>
+        <button class="sticker sticker-cat" type="button" data-msg="Meow! Jangan lupa istirahat cukup dan makan enak hari ini! 🐱" aria-label="Stiker kucing">🐱</button>
+
+        <!-- Bingkai Poster 9:16 -->
+        <div class="poster-frame">
+          <div class="binder-clip" aria-hidden="true">
+            <div class="clip-ring"></div>
+            <div class="clip-body"></div>
+          </div>
+          <div class="washi washi-bl" aria-hidden="true"></div>
+          <div class="washi washi-tr" aria-hidden="true"></div>
+
+          <img
+            id="posterImg"
+            src="assets/poster.jpg"
+            alt="Poster kolase ulang tahun Winda Zahra Mawadah"
+            class="poster-img"
+          />
+          <div id="posterFallback" class="img-fallback" hidden>
+            <span class="fallback-icon">🖼️</span>
+            <strong>Poster belum ditemukan</strong>
+            <small>Simpan foto kolasemu di:<br /><code>assets/poster.jpg</code></small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SURAT MESIN TIK -->
+    <section id="surat" class="content-section">
+      <div class="section-tag">01 // SURAT UCAPAN</div>
+      <article class="letter-card">
+        <div class="tape tape-center" aria-hidden="true"></div>
+        <div class="letter-header">
+          <span class="handwriting-label">Untuk Winda,</span>
+          <button id="replayLetterBtn" class="btn-ghost" type="button">↻ Ketik Ulang</button>
+        </div>
+        <p id="typewriterText" class="typewriter-body"></p>
+        <p class="letter-sign">— Semoga semua hal baik selalu menemukanmu.</p>
+      </article>
+    </section>
+
+    <!-- SECTION 3: GALERI POLAROID -->
+    <section id="galeri" class="content-section">
+      <div class="section-tag">02 // POLAROID WALL</div>
+      <h2 class="section-title">Potongan Momen</h2>
+      <p class="section-desc">Klik salah satu foto untuk melihat lebih besar.</p>
+
+      <div class="polaroid-grid">
+        <figure class="polaroid tilt-left" data-caption="lovely day ♡">
+          <div class="tape tape-mini" aria-hidden="true"></div>
+          <div class="polaroid-photo-wrap">
+            <img src="assets/foto1.jpg" alt="Momen 1 Winda" class="polaroid-img" />
+            <div class="img-fallback small-fallback" hidden>
+              <code>assets/foto1.jpg</code>
+            </div>
+          </div>
+          <figcaption>lovely day ♡</figcaption>
+        </figure>
+
+        <figure class="polaroid tilt-right" data-caption="bestie moments">
+          <div class="tape tape-mini tape-pink" aria-hidden="true"></div>
+          <div class="polaroid-photo-wrap">
+            <img src="assets/foto2.jpg" alt="Momen 2 Winda" class="polaroid-img" />
+            <div class="img-fallback small-fallback" hidden>
+              <code>assets/foto2.jpg</code>
+            </div>
+          </div>
+          <figcaption>bestie moments</figcaption>
+        </figure>
+
+        <figure class="polaroid tilt-slight-left" data-caption="happy day!">
+          <div class="tape tape-mini tape-lilac" aria-hidden="true"></div>
+          <div class="polaroid-photo-wrap">
+            <img src="assets/foto3.jpg" alt="Momen 3 Winda" class="polaroid-img" />
+            <div class="img-fallback small-fallback" hidden>
+              <code>assets/foto3.jpg</code>
+            </div>
+          </div>
+          <figcaption>happy day!</figcaption>
+        </figure>
+
+        <figure class="polaroid tilt-slight-right" data-caption="sweet smile ✦">
+          <div class="tape tape-mini tape-blue" aria-hidden="true"></div>
+          <div class="polaroid-photo-wrap">
+            <img src="assets/foto4.jpg" alt="Momen 4 Winda" class="polaroid-img" />
+            <div class="img-fallback small-fallback" hidden>
+              <code>assets/foto4.jpg</code>
+            </div>
+          </div>
+          <figcaption>sweet smile ✦</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 4: KUE ULANG TAHUN INTERAKTIF -->
+    <section id="lilin" class="content-section">
+      <div class="section-tag">03 // MAKE A WISH</div>
+      <div class="cake-panel">
+        <h2 class="section-title dark-text">Tiup Lilinnya!</h2>
+        <p id="cakeStatus" class="cake-status">Pejamkan mata sebentar, buat satu harapan, lalu tiup lilinnya.</p>
+
+        <div class="cake-stage" id="cakeStage" aria-label="Kue ulang tahun dengan tiga lilin">
+          <div class="candles-row">
+            <button class="candle" type="button" aria-label="Tiup lilin 1">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-blue"></span>
+            </button>
+            <button class="candle" type="button" aria-label="Tiup lilin 2">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-pink"></span>
+            </button>
+            <button class="candle" type="button" aria-label="Tiup lilin 3">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+              <span class="wick"></span>
+              <span class="wax wax-lilac"></span>
+            </button>
+          </div>
+          <div class="cake-top">
+            <div class="frosting-drip"></div>
+          </div>
+          <div class="cake-body"></div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <div class="cake-actions">
+          <button id="blowBtn" class="btn-primary" type="button">💨 Tiup Semua Lilin</button>
+          <button id="relightBtn" class="btn-secondary" type="button" hidden>🔥 Nyalakan Lagi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: KOTAK HARAPAN & UNDUH KARTU -->
+    <section id="harapan" class="content-section">
+      <div class="section-tag">04 // WISH BOX</div>
+      <div class="wish-panel">
+        <h2 class="section-title">Tulis Harapan Tahun Ini</h2>
+        <p class="section-desc">Simpan satu harapan untuk diri sendiri, lalu unduh sebagai kartu kenangan PNG.</p>
+
+        <form id="wishForm" class="wish-form">
+          <textarea
+            id="wishInput"
+            rows="3"
+            maxlength="220"
+            placeholder="Contoh: Semoga sehat selalu, dilancarkan semua urusan, dan makin banyak alasan untuk bahagia..."
+            required
+          ></textarea>
+          <div class="wish-actions">
+            <button type="submit" class="btn-primary">Simpan Harapan</button>
+            <button id="downloadCardBtn" type="button" class="btn-accent" disabled>⬇ Unduh Kartu PNG</button>
+          </div>
+        </form>
+
+        <div id="savedWishCard" class="saved-wish-card" hidden>
+          <div class="saved-wish-meta">
+            <span>SAVED WISH // WINDA</span>
+            <span id="wishDateLabel"></span>
+          </div>
+          <p id="savedWishText"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made specially for <strong>Winda Zahra Mawadah</strong> • Happy Birthday! ✦</p>
+  </footer>
+
+  <!-- Lightbox Modal Galeri -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <button id="closeLightboxBtn" class="lightbox-close" type="button" aria-label="Tutup pratinjau">✕</button>
+    <div class="lightbox-frame">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Floating Mini Vinyl Music Player -->
+  <aside class="vinyl-player" aria-label="Pemutar musik ulang tahun">
+    <button id="vinylToggleBtn" class="vinyl-disc" type="button" aria-label="Putar atau jeda musik">
+      <span class="vinyl-label"></span>
+    </button>
+    <div class="vinyl-meta">
+      <div class="vinyl-track-row">
+        <strong id="trackTitle">Happy Birthday</strong>
+        <button id="muteBtn" class="mini-icon-btn" type="button" aria-label="Bisukan atau nyalakan suara">🔊</button>
+      </div>
+      <span id="musicStatus" class="music-status">Siap diputar</span>
+      <div class="progress-bar" aria-hidden="true">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
